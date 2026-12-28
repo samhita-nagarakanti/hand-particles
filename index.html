@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand Particles</title>
+<meta name="description" content="Particles that react to your hands, using TensorFlow.js in the browser.">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.1/dist/hand-pose-detection.min.js"></script>
+<script defer src="gestures.js"></script>
+<script defer src="particles.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+<canvas id="stage" aria-label="Particles that move with your hands"></canvas>
+
+<main id="intro">
+  <h1>Hand Particles</h1>
+  <p>Move the light with your hands. Your video stays in this browser tab and is never uploaded.</p>
+  <div class="actions">
+    <button id="start" class="primary">Turn on camera</button>
+    <button id="mouse">Use my mouse</button>
+  </div>
+  <p id="message" role="status"></p>
+</main>
+
+<div id="preview" hidden>
+  <video id="video" playsinline muted></video>
+  <canvas id="overlay"></canvas>
+</div>
+
+<footer>
+  <p id="hint" role="status"></p>
+  <div id="themes" role="group" aria-label="Colors"></div>
+</footer>
+</body>
+</html>
